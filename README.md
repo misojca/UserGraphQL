@@ -52,7 +52,7 @@ query {
 }
 ```
 
-**Filter users:**
+**Filter users by name:**
 ```graphql
 query {
   users(name: "tom") {
