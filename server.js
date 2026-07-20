@@ -1,6 +1,8 @@
 const { ApolloServer } = require('@apollo/server');
 const { startStandaloneServer } = require('@apollo/server/standalone');
 const db = require('./db');
+const validator = require('validator');
+const { GraphQLError } = require('graphql');
 const typeDefs = `#graphql
   type User {
     id: ID!
@@ -23,9 +25,15 @@ const resolvers = {
   },
   Mutation: {
     addUser: (_, { name, email }) => {
-      const info = db.prepare('INSERT INTO users (name, email) VALUES (?, ?)').run(name, email);
-      return { id: String(info.lastInsertRowid), name, email };
-    },
+  if (!validator.isEmail(email)) {
+    throw new GraphQLError('Invalid email address', {
+      extensions: { code: 'BAD_USER_INPUT' },
+    });
+  }
+
+  const info = db.prepare('INSERT INTO users (name, email) VALUES (?, ?)').run(name, email);
+  return { id: String(info.lastInsertRowid), name, email };
+},
   },
 };
 
