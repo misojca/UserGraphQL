@@ -16,6 +16,7 @@ const typeDefs = `#graphql
 
   type Mutation {
     addUser(name: String!, email: String!): User!
+    deleteUser(id: ID!): Boolean!
   }
 `;
 
@@ -25,16 +26,20 @@ const resolvers = {
   },
   Mutation: {
     addUser: (_, { name, email }) => {
-  if (!validator.isEmail(email)) {
-    throw new GraphQLError('Invalid email address', {
-      extensions: { code: 'BAD_USER_INPUT' },
-    });
-  }
+    if (!validator.isEmail(email)) {
+        throw new GraphQLError('Invalid email address', {
+        extensions: { code: 'BAD_USER_INPUT' },
+        });
+    }
 
-  const info = db.prepare('INSERT INTO users (name, email) VALUES (?, ?)').run(name, email);
-  return { id: String(info.lastInsertRowid), name, email };
-},
-  },
+    const info = db.prepare('INSERT INTO users (name, email) VALUES (?, ?)').run(name, email);
+    return { id: String(info.lastInsertRowid), name, email };
+    },
+    deleteUser: (_, { id }) => {
+    const info = db.prepare('DELETE FROM users WHERE id = ?').run(id);
+    return info.changes > 0;
+        },
+    },
 };
 
 const server = new ApolloServer({ typeDefs, resolvers });
