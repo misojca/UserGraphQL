@@ -11,7 +11,7 @@ const typeDefs = `#graphql
   }
 
   type Query {
-    users: [User!]!
+    users(name: String, email: String): [User!]!
   }
 
   type Mutation {
@@ -22,7 +22,21 @@ const typeDefs = `#graphql
 
 const resolvers = {
   Query: {
-    users: () => db.prepare('SELECT * FROM users').all(),
+    users: (_, { name, email }) => {
+    let query = 'SELECT * FROM users WHERE 1=1';
+    const params = [];
+
+    if (name) {
+        query += ' AND name LIKE ?';
+        params.push(`%${name}%`);
+    }
+    if (email) {
+        query += ' AND email LIKE ?';
+        params.push(`%${email}%`);
+    }
+
+    return db.prepare(query).all(...params);
+    },
   },
   Mutation: {
     addUser: (_, { name, email }) => {
