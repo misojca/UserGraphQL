@@ -1,39 +1,39 @@
 # GraphQL User API
 
-Jednostavan GraphQL API za upravljanje korisnicima (registracija i dohvatanje liste korisnika), urađen sa Apollo Server-om.
+A simple GraphQL API for managing users (registration and listing users), built with Apollo Server.
 
-## Tehnologije korišćene
+## Technologies Used
 
-- **Node.js** — runtime okruženje
+- **Node.js** — runtime environment
 - **Apollo Server** (`@apollo/server`) — GraphQL server
-- **GraphQL** — jezik za definisanje šeme i upite
-- **better-sqlite3** — SQLite baza podataka za skladištenje korisnika
-- **validator** — validacija email adrese
+- **GraphQL** — schema definition and query language
+- **better-sqlite3** — SQLite database for storing users
+- **validator** — email address validation
 
-## Funkcionalnosti
+## Features
 
-- `users(name, email)` — vraća listu korisnika, filtriranu po imenu i/ili emailu (delimično poklapanje)
-- `addUser(name, email)` — dodaje novog korisnika (uz validaciju email formata i provere duplikata)
-- `deleteUser(id)` — briše korisnika po ID-ju, vraća `true`/`false` u zavisnosti da li je korisnik postojao
+- `users(name, email)` — returns a list of users, optionally filtered by name and/or email (partial match)
+- `addUser(name, email)` — adds a new user (with email format validation and duplicate email prevention)
+- `deleteUser(id)` — deletes a user by ID, returns `true`/`false` depending on whether the user existed
 
-## Uputstvo za pokretanje
+## Getting Started
 
-1. Instaliraj zavisnosti:
+1. Install dependencies:
    ```
    npm install
    ```
-2. Pokreni server:
+2. Start the server:
    ```
    node server.js
    ```
-3. Server će biti dostupan na `http://localhost:4000`. Otvori taj link u browseru — otvoriće se **Apollo Sandbox** gde možeš testirati upite i mutacije.
+3. The server will be available at `http://localhost:4000`. Open that link in your browser — it will open **Apollo Sandbox**, where you can test queries and mutations.
 
-## Primeri upita
+## Example Queries
 
-**Dodavanje korisnika:**
+**Add a user:**
 ```graphql
 mutation {
-  addUser(name: "Marko", email: "marko@gmail.com") {
+  addUser(name: "Tom", email: "tom123@gmail.com") {
     id
     name
     email
@@ -41,7 +41,7 @@ mutation {
 }
 ```
 
-**Dohvatanje svih korisnika:**
+**Get all users:**
 ```graphql
 query {
   users {
@@ -52,10 +52,10 @@ query {
 }
 ```
 
-**Filtriranje korisnika:**
+**Filter users:**
 ```graphql
 query {
-  users(name: "mar") {
+  users(name: "tom") {
     id
     name
     email
@@ -63,7 +63,18 @@ query {
 }
 ```
 
-**Brisanje korisnika:**
+**Filter users by email:**
+```graphql
+query {
+  users(email: "tom123") {
+    id
+    name
+    email
+  }
+}
+```
+
+**Delete a user:**
 ```graphql
 mutation {
   deleteUser(id: "1")

@@ -5,7 +5,7 @@ const resolvers = require('./resolvers');
 const server = new ApolloServer({ typeDefs, resolvers });
 
 startStandaloneServer(server, {
-  listen: { port: 4000 },
+    listen: { port: 4000 },
 }).then(({ url }) => {
-  console.log(`Server running on ${url}`);
+    console.log(`Server running on ${url}`);
 });
