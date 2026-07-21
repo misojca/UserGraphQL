@@ -18,15 +18,20 @@ A simple GraphQL API for managing users (registration and listing users), built 
 
 ## Getting Started
 
-1. Install dependencies:
+1. Clone the repository:
+   ```
+   git clone https://github.com/misojca/UserGraphQL.git
+   cd UserGraphQL
+   ```
+2. Install dependencies:
    ```
    npm install
    ```
-2. Start the server:
+3. Start the server:
    ```
    node server.js
    ```
-3. The server will be available at `http://localhost:4000`. Open that link in your browser — it will open **Apollo Sandbox**, where you can test queries and mutations.
+4. The server will be available at `http://localhost:4000`. Open that link in your browser — it will open **Apollo Sandbox**, where you can test queries and mutations.
 
 ## Example Queries
 
